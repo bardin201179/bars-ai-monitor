@@ -18,7 +18,7 @@ jobs:
       - name: Проверить сайт
         id: check
         run: |
-          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 25 https://bardinsa.ru/ai-agent/api/health || echo 000)
+          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 25 'https://ai.bars360.ru/api/index.php?p=/health' || echo 000)
           echo "Код ответа: $code"
           echo "code=$code" >> "$GITHUB_OUTPUT"
           if [ "$code" = "200" ]; then echo "Сайт отвечает"; else echo "Сайт не отвечает"; exit 1; fi
@@ -42,7 +42,7 @@ jobs:
           CHAT: ${{ secrets.TELEGRAM_CHAT }}
         run: |
           code="${{ steps.check.outputs.code }}"
-          text="🔴 Bars AI не отвечает%0AСайт: https://bardinsa.ru/ai-agent/%0AКод ответа: $code%0AВремя (UTC): $(date -u '+%Y-%m-%d %H:%M')%0AПроверка GitHub Actions, каждые 5 минут"
+          text="🔴 Bars AI не отвечает%0AСайт: https://ai.bars360.ru/%0AКод ответа: $code%0AВремя (UTC): $(date -u '+%Y-%m-%d %H:%M')%0AПроверка GitHub Actions, каждые 5 минут"
           resp=$(curl -s -X POST "https://api.telegram.org/bot$TOKEN/sendMessage" -d "chat_id=$CHAT" -d "text=$text")
           echo "$resp" | head -c 400
           echo
@@ -54,7 +54,7 @@ jobs:
           TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           CHAT: ${{ secrets.TELEGRAM_CHAT }}
         run: |
-          text="🟢 Bars AI снова отвечает%0AСайт: https://bardinsa.ru/ai-agent/%0AВремя (UTC): $(date -u '+%Y-%m-%d %H:%M')"
+          text="🟢 Bars AI снова отвечает%0AСайт: https://ai.bars360.ru/%0AВремя (UTC): $(date -u '+%Y-%m-%d %H:%M')"
           resp=$(curl -s -X POST "https://api.telegram.org/bot$TOKEN/sendMessage" -d "chat_id=$CHAT" -d "text=$text")
           echo "$resp" | head -c 400
           echo
